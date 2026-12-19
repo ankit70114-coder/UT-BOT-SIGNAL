@@ -1,0 +1,19 @@
+services:
+  api:
+    build: ./backend
+    environment:
+      KITE_API_KEY: ${KITE_API_KEY:-}
+      KITE_API_SECRET: ${KITE_API_SECRET:-}
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+  frontend:
+    image: nginx:1.27-alpine
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "8001:80"
+    depends_on:
+      - api
+    restart: unless-stopped
